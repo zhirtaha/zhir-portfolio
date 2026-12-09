@@ -3,9 +3,32 @@
 import Image from "next/image";
 import { motion } from "motion/react";
 import { useState } from "react";
-import { orbitInner, orbitOuter, stack, type StackItem } from "@/lib/data";
+import type { IconType } from "react-icons";
+import { SiDart, SiFirebase, SiFlutter, SiGit, SiReact, SiSwift, SiTailwindcss } from "react-icons/si";
+import { orbitInner, orbitOuter, stack, type StackItem, type StackLogo } from "@/lib/data";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeader } from "@/components/ui/section-header";
+
+const logos: Record<StackLogo, IconType> = {
+  flutter: SiFlutter,
+  dart: SiDart,
+  swift: SiSwift,
+  firebase: SiFirebase,
+  react: SiReact,
+  tailwind: SiTailwindcss,
+  git: SiGit,
+};
+
+/** The tool's brand logo, or its two-letter mark when no logo is available. */
+function BrandMark({ item }: { item: StackItem }) {
+  if (!item.logo) {
+    return <span className="font-display text-[34px] leading-none font-extrabold tracking-[-0.03em]">{item.symbol}</span>;
+  }
+  const Logo = logos[item.logo];
+  return (
+    <Logo className="size-11 drop-shadow-[0_4px_10px_rgba(0,0,0,0.18)] transition-transform duration-300 group-hover:scale-110" />
+  );
+}
 
 type Chip = { name: string; color: string; x: number; y: number };
 
@@ -74,11 +97,8 @@ function Tile({ item, index, flipped, onTap }: { item: StackItem; index: number;
             <span>{String(index + 1).padStart(2, "0")}</span>
             <span className="uppercase">{item.category}</span>
           </span>
-          <span
-            aria-hidden="true"
-            className="mt-auto flex size-13 items-center justify-center rounded-2xl border border-white/30 bg-white/20 font-display text-xl font-extrabold tracking-[-0.02em]"
-          >
-            {item.symbol}
+          <span aria-hidden="true" className="mt-auto flex h-13 items-center">
+            <BrandMark item={item} />
           </span>
           <span className="mt-3 block font-display text-lg font-bold tracking-[-0.01em]">{item.name}</span>
         </span>

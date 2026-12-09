@@ -6,10 +6,9 @@ export const site = {
   role: "Mobile App Developer",
   tagline:
     "Building smooth, polished mobile apps for iOS and Android — one widget at a time.",
-  // TODO: replace with your real details
-  email: "your@email.com",
-  github: "https://github.com/",
-  linkedin: "https://www.linkedin.com/",
+  email: "zhirtaha14@gmail.com",
+  github: "https://github.com/zhirtaha",
+  linkedin: "https://www.linkedin.com/in/zhirtaha",
 };
 
 export const navLinks = [
@@ -28,8 +27,11 @@ export const processSteps = [
   { title: "Ship", text: "Release to iOS and Android, then keep improving.", icon: "ship" },
 ] as const;
 
+export type StackLogo = "flutter" | "dart" | "swift" | "firebase" | "react" | "tailwind" | "git";
+
 export type StackItem = {
   symbol: string;
+  logo?: StackLogo; // brand logo; falls back to `symbol` letters when missing
   name: string;
   category: string;
   color: string; // brand colour for the card front
@@ -38,14 +40,13 @@ export type StackItem = {
 };
 
 export const stack: StackItem[] = [
-  { symbol: "Fl", name: "Flutter", category: "Framework", color: "#02569B", onColor: "#ffffff", description: "My main toolkit — cross-platform apps from one codebase." },
-  { symbol: "Dt", name: "Dart", category: "Language", color: "#0175C2", onColor: "#ffffff", description: "Typed, fast and fun. The language behind every widget." },
-  { symbol: "Sw", name: "SwiftUI", category: "Learning", color: "#F05138", onColor: "#1a0d08", description: "Going deeper on native iOS — currently leveling up." },
-  { symbol: "Fb", name: "Firebase", category: "Backend", color: "#FFCA28", onColor: "#1f1600", description: "Auth, push notifications and realtime data." },
-  { symbol: "Bl", name: "Bloc", category: "State", color: "#2A5CAA", onColor: "#ffffff", description: "Predictable state for complex app flows." },
-  { symbol: "Re", name: "React", category: "Web", color: "#087EA4", onColor: "#ffffff", description: "Component-based web UIs — the web side of my work." },
-  { symbol: "Tw", name: "Tailwind CSS", category: "Styling", color: "#0B8FB0", onColor: "#ffffff", description: "Utility-first styling for fast, polished web layouts." },
-  { symbol: "Gt", name: "Git", category: "Workflow", color: "#F05032", onColor: "#1a0905", description: "Branches, code reviews and tidy commit history." },
+  { symbol: "Fl", logo: "flutter", name: "Flutter", category: "Framework", color: "#02569B", onColor: "#ffffff", description: "My main toolkit — cross-platform apps from one codebase." },
+  { symbol: "Dt", logo: "dart", name: "Dart", category: "Language", color: "#0175C2", onColor: "#ffffff", description: "Typed, fast and fun. The language behind every widget." },
+  { symbol: "Sw", logo: "swift", name: "SwiftUI", category: "Learning", color: "#F05138", onColor: "#1a0d08", description: "Going deeper on native iOS — currently leveling up." },
+  { symbol: "Fb", logo: "firebase", name: "Firebase", category: "Backend", color: "#FFCA28", onColor: "#1f1600", description: "Auth, push notifications and realtime data." },
+  { symbol: "Re", logo: "react", name: "React", category: "Web", color: "#087EA4", onColor: "#ffffff", description: "Component-based web UIs — the web side of my work." },
+  { symbol: "Tw", logo: "tailwind", name: "Tailwind CSS", category: "Styling", color: "#0B8FB0", onColor: "#ffffff", description: "Utility-first styling for fast, polished web layouts." },
+  { symbol: "Gt", logo: "git", name: "Git", category: "Workflow", color: "#F05032", onColor: "#1a0905", description: "Branches, code reviews and tidy commit history." },
 ];
 
 // Chips that circle the avatar in the stack orbit: [label, dot colour, x, y] inside a 440×440 box.
