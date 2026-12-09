@@ -1,26 +1,192 @@
 @import "tailwindcss";
 
+/* Dark mode is driven by the `dark` class that next-themes puts on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Design tokens ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f0eee9; /* Cloud Dancer–style off-white */
+  --surface: #fbfaf7;
+  --ink: #16202a;
+  --muted: #56616e;
+  --line: #e0ddd5;
+  --accent: #1f78c1; /* primary: sky blue */
+  --on-accent: #ffffff;
+  --accent-2: #8ecdf2; /* secondary: pale sky */
+  --code: #0f1a24;
+  --glass: rgba(251, 250, 247, 0.8);
+}
+
+.dark {
+  --bg: #0f1720;
+  --surface: #16212c;
+  --ink: #eef3f7;
+  --muted: #a9b6c3;
+  --line: #24313e;
+  --accent: #7cc4f2;
+  --on-accent: #0f1720;
+  --accent-2: #3d8fd1;
+  --code: #0a121a;
+  --glass: rgba(22, 33, 44, 0.8);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-2: var(--accent-2);
+  --color-code: var(--code);
+  --color-glass: var(--glass);
+
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-display: var(--font-syne), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ---------- Animations ---------- */
+@theme {
+  --animate-marquee: marquee 26s linear infinite;
+  --animate-orbit: orbit 24s linear infinite;
+  --animate-orbit-reverse: orbit 24s linear infinite reverse;
+  --animate-orbit-slow: orbit 40s linear infinite reverse;
+  --animate-orbit-slow-reverse: orbit 40s linear infinite;
+  --animate-spin-slow: orbit 18s linear infinite;
+  --animate-glow: glow 2.6s ease-out infinite;
+  --animate-sweep: sweep 7.5s linear infinite;
+  --animate-step: step 7.5s ease-in-out infinite;
+  --animate-reload: reload 3s cubic-bezier(0.6, 0, 0.2, 1) infinite;
+  --animate-wave: wave 2.4s 1.9s ease-in-out infinite;
+  --animate-blink: blink 1s steps(1) infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes orbit {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes glow {
+    0% {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    100% {
+      transform: scale(1.9);
+      opacity: 0;
+    }
+  }
+  @keyframes sweep {
+    from {
+      width: 0;
+    }
+    to {
+      width: 100%;
+    }
+  }
+  @keyframes step {
+    0%,
+    22%,
+    100% {
+      border-color: var(--line);
+      transform: none;
+    }
+    5%,
+    16% {
+      border-color: var(--accent);
+      transform: translateY(-6px);
+    }
+  }
+  @keyframes reload {
+    0% {
+      transform: rotate(0);
+    }
+    35%,
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes wave {
+    0%,
+    60%,
+    100% {
+      transform: rotate(0);
+    }
+    10%,
+    30% {
+      transform: rotate(-10deg);
+    }
+    20%,
+    40% {
+      transform: rotate(8deg);
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
   }
 }
 
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+::selection {
+  background: var(--accent-2);
+  color: #111114;
+}
+
+/* Typing effect for the code card: each line grows to --n characters. */
+.type-line {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  animation: type-in 1.1s steps(var(--n)) forwards;
+}
+@keyframes type-in {
+  to {
+    width: calc(var(--n) * 1ch);
+  }
+}
+
+/* Footer wordmark: outlined letters that fill in on hover. */
+.wordmark-letter {
+  display: inline-block;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink);
+  transition:
+    color 0.3s,
+    -webkit-text-stroke-color 0.3s,
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.wordmark-letter:hover {
+  color: var(--accent);
+  -webkit-text-stroke-color: var(--accent);
+  transform: translateY(-12px) rotate(-3deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .type-line {
+    animation: none;
+    width: auto;
+  }
 }
