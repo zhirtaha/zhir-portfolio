@@ -10,9 +10,9 @@
   --ink: #16202a;
   --muted: #56616e;
   --line: #e0ddd5;
-  --accent: #1f78c1; /* primary: sky blue */
+  --accent: #02569b; /* primary: Flutter navy */
   --on-accent: #ffffff;
-  --accent-2: #8ecdf2; /* secondary: pale sky */
+  --accent-2: #13b9fd; /* secondary: Flutter sky */
   --code: #0f1a24;
   --glass: rgba(251, 250, 247, 0.8);
 }
@@ -23,9 +23,9 @@
   --ink: #eef3f7;
   --muted: #a9b6c3;
   --line: #24313e;
-  --accent: #7cc4f2;
+  --accent: #13b9fd;
   --on-accent: #0f1720;
-  --accent-2: #3d8fd1;
+  --accent-2: #54c5f8;
   --code: #0a121a;
   --glass: rgba(22, 33, 44, 0.8);
 }
