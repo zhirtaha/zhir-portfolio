@@ -115,10 +115,11 @@ export function Hero() {
             </a>
             <a
               href={site.cv}
-              download
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-full border border-line bg-surface px-6.5 py-4 text-[15px] font-semibold text-ink no-underline transition-transform duration-300 hover:-translate-y-0.75"
             >
-              Download CV
+              My CV
             </a>
           </Fade>
         </div>

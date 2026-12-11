@@ -67,7 +67,7 @@ export function Navbar() {
         </div>
       </motion.header>
 
-      {/* Mobile menu */}
+      {/* Mobile menu: floats over the page so nothing below it moves */}
       <AnimatePresence>
         {menuOpen ? (
           <motion.nav
@@ -76,7 +76,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25 }}
-            className="mx-auto mt-2.5 flex max-w-280 flex-col gap-0.5 rounded-3xl border border-line bg-glass p-2.5 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.3)] backdrop-blur-[14px] md:hidden"
+            className="absolute top-full right-3 left-3 mx-auto sm:right-5 sm:left-5 mt-2.5 flex max-w-280 flex-col gap-0.5 rounded-3xl border border-line bg-glass p-2.5 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.3)] backdrop-blur-[14px] md:hidden"
           >
             {navLinks.map((link) => (
               <a
