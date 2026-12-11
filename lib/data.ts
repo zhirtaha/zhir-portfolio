@@ -9,11 +9,13 @@ export const site = {
   email: "zhirtaha14@gmail.com",
   github: "https://github.com/zhirtaha",
   linkedin: "https://www.linkedin.com/in/zhirtaha",
+  cv: "/cv/Zhir_Taha_CV.pdf",
 };
 
 export const navLinks = [
   { label: "Process", href: "#process" },
   { label: "Stack", href: "#stack" },
+  { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
   { label: "Motion", href: "#motion" },
   { label: "About", href: "#about" },
@@ -57,36 +59,63 @@ export const orbitInner = [
 ];
 export const orbitOuter = [
   { name: "Firebase", color: "#FFCA28", x: 393, y: 320 },
-  { name: "Bloc", color: "#2A5CAA", x: 178, y: 416 },
-  { name: "React", color: "#087EA4", x: 21, y: 241 },
-  { name: "Tailwind", color: "#0B8FB0", x: 139, y: 37 },
-  { name: "Git", color: "#F05032", x: 369, y: 86 },
+  { name: "React", color: "#087EA4", x: 120, y: 393 },
+  { name: "Tailwind", color: "#0B8FB0", x: 47, y: 120 },
+  { name: "Git", color: "#F05032", x: 320, y: 47 },
 ];
 
 export const marquee = ["Flutter", "Dart", "Firebase", "Bloc", "React", "Tailwind CSS", "SwiftUI", "Git"];
+
+export type Project = {
+  title: string;
+  description: string;
+  tags: string[];
+  github?: string;
+  live?: string;
+  preview: "books" | "portfolio"; // which illustrated preview to show on the card
+};
+
+export const projects: Project[] = [
+  {
+    title: "My Book Finder",
+    description:
+      "A Flutter app for book lovers: search by title, author or subject, filter and sort results, see full book details and preview books in-app — powered by the Google Books API with Firebase sign-in.",
+    tags: ["Flutter", "Dart", "Firebase", "Google Books API", "Provider"],
+    github: "https://github.com/zhirtaha/Book-Finder-App",
+    preview: "books",
+  },
+  {
+    title: "This portfolio",
+    description:
+      "The site you're on — a Next.js portfolio with light and dark themes, a 3D-tilting avatar, flip cards and scroll animations.",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion"],
+    github: "https://github.com/zhirtaha/zhir-portfolio",
+    preview: "portfolio",
+  },
+];
 
 // Work is confidential: describe it, never name the apps.
 export const experience = {
   company: "Ruyat Tech",
   role: "Mobile App Developer",
   period: "2022 — Present",
-  tags: ["Flutter", "Dart", "Firebase", "REST APIs", "Bloc", "Clean architecture"],
+  tags: ["Flutter", "Dart", "Firebase", "REST APIs", "Bloc", "MVVM"],
   items: [
     {
-      title: "Digital wallet app",
-      text: "Built a fintech wallet app end to end — screens, app logic and secure connections to the backend.",
+      title: "Digital wallet",
+      text: "Took a digital wallet app from first architecture to release, giving users a smooth, dependable way to manage their money on the go.",
     },
     {
-      title: "Two ISP self-care apps",
-      text: "Developed two customer self-care apps for an internet service provider, letting users manage their accounts and services from their phones.",
+      title: "Two self-care apps",
+      text: "Shipped two customer self-care apps where users can recharge their balance and manage their account in just a few taps.",
     },
     {
       title: "Customer support app",
-      text: "Built a support app where customers can raise and submit tickets about the issues they face.",
+      text: "Created a support app where customers can report a problem and submit a ticket in seconds, making it easy to get help whenever something goes wrong.",
     },
     {
       title: "Research & smaller projects",
-      text: "Explored new tools and approaches through research, and delivered a range of smaller projects alongside the main apps.",
+      text: "Researched new tools and approaches, and delivered a range of smaller projects alongside the main apps.",
     },
   ],
 };

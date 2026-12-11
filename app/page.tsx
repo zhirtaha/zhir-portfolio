@@ -7,6 +7,7 @@ import { Hero } from "@/components/sections/hero";
 import { Marquee } from "@/components/sections/marquee";
 import { MotionDemo } from "@/components/sections/motion-demo";
 import { Process } from "@/components/sections/process";
+import { Projects } from "@/components/sections/projects";
 import { Stack } from "@/components/sections/stack";
 
 export default function Home() {
@@ -18,6 +19,7 @@ export default function Home() {
         <Marquee />
         <Process />
         <Stack />
+        <Projects />
         <Experience />
         <MotionDemo />
         <About />

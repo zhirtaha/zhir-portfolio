@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import { PingDot } from "@/components/ui/ping-dot";
 import { ReloadIcon } from "@/components/ui/icons";
+import { site } from "@/lib/data";
 
 const ease = [0.2, 0.8, 0.2, 1] as const;
 
@@ -113,7 +114,8 @@ export function Hero() {
               My experience <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
             </a>
             <a
-              href="#contact"
+              href={site.cv}
+              download
               className="rounded-full border border-line bg-surface px-6.5 py-4 text-[15px] font-semibold text-ink no-underline transition-transform duration-300 hover:-translate-y-0.75"
             >
               Download CV
@@ -162,7 +164,7 @@ export function Hero() {
                 className="absolute top-9 left-1.5 rounded-[18px] rounded-bl-sm bg-ink px-4 py-3 font-display text-base font-semibold text-bg shadow-[0_16px_30px_-16px_rgba(0,0,0,0.5)]"
               >
                 <span className="inline-block origin-[70%_80%] animate-wave motion-reduce:animate-none">Hey,</span>{" "}
-                I&apos;m Zhira!
+                I&apos;m Zhir!
               </motion.div>
 
               {/* Hot reload card */}

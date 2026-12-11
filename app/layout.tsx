@@ -15,9 +15,9 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Zhira — Mobile App Developer",
+  title: "Zhir Taha — Mobile App Developer",
   description:
-    "Zhira is a mobile app developer building fast, polished apps for iOS and Android with Flutter.",
+    "Zhir Taha is a mobile app developer building fast, polished apps for iOS and Android with Flutter.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -27,7 +27,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${syne.variable} ${manrope.variable} antialiased`}
     >
-      <body className="min-h-full overflow-x-clip bg-bg font-sans text-ink">
+      {/* suppressHydrationWarning: browser extensions (e.g. ColorZilla) add attributes to <body> before React loads */}
+      <body suppressHydrationWarning className="min-h-full overflow-x-clip bg-bg font-sans text-ink">
         <Providers>{children}</Providers>
       </body>
     </html>

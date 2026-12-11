@@ -110,7 +110,7 @@ export function MotionDemo() {
     <section id="motion" className="mx-auto max-w-290 px-5 pb-18 sm:px-8 sm:pb-28">
       <Reveal className="flex flex-wrap items-center gap-7 rounded-3xl border border-line bg-surface px-5.5 py-7 sm:gap-12 sm:rounded-[36px] sm:px-12 sm:py-14">
         <div className="min-w-0 flex-[1_1_360px]">
-          <p className="mb-3.5 text-[13px] font-bold tracking-[0.08em] text-accent uppercase">04 — Motion</p>
+          <p className="mb-3.5 text-[13px] font-bold tracking-[0.08em] text-accent uppercase">05 — Motion</p>
           <h2 className="mb-4.5 font-display text-[clamp(34px,4.2vw,52px)] leading-[1.02] font-bold tracking-[-0.03em]">
             Apps you can feel.
           </h2>

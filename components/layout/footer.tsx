@@ -19,7 +19,7 @@ export function Footer() {
                 <Image src="/images/zhira-head.png" alt={site.name} width={120} height={120} className="size-full" />
               </span>
               <span>
-                <span className="block font-display text-[22px] font-bold tracking-[-0.01em]">{site.name}</span>
+                <span className="block font-display text-[22px] font-bold tracking-[-0.01em]">Zhir</span>
                 <span className="block text-sm text-muted">{site.role}</span>
               </span>
             </div>

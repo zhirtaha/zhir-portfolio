@@ -10,7 +10,7 @@ export function Experience() {
   return (
     <section id="experience" className="mx-auto max-w-290 px-5 pt-18 pb-16 sm:px-8 sm:pt-28 sm:pb-24">
       <SectionHeader
-        eyebrow="03 — Experience"
+        eyebrow="04 — Experience"
         title="Where I've been building"
         description="Building and shipping production mobile apps since 2022."
       />

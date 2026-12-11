@@ -4,7 +4,7 @@ export function About() {
   return (
     <section id="about" className="mx-auto max-w-290 px-5 pb-18 sm:px-8 sm:pb-28">
       <Reveal className="max-w-205">
-        <p className="mb-3.5 text-[13px] font-bold tracking-[0.08em] text-accent uppercase">05 — About</p>
+        <p className="mb-3.5 text-[13px] font-bold tracking-[0.08em] text-accent uppercase">06 — About</p>
         <h2 className="mb-6 font-display text-[clamp(32px,4vw,48px)] leading-[1.05] font-bold tracking-[-0.03em]">
           Code that&apos;s clean. Apps that feel effortless.
         </h2>

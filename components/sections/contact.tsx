@@ -19,7 +19,7 @@ export function Contact() {
           className="absolute right-14 bottom-0 hidden h-91.5 w-auto md:block"
         />
 
-        <p className="relative mb-4.5 text-[13px] font-bold tracking-[0.08em] uppercase opacity-75">06 — Contact</p>
+        <p className="relative mb-4.5 text-[13px] font-bold tracking-[0.08em] uppercase opacity-75">07 — Contact</p>
         <h2 className="relative mb-9 max-w-190 font-display text-[clamp(36px,5vw,64px)] leading-[1.02] font-bold tracking-[-0.03em] md:pr-55">
           Have an app in mind? Let&apos;s make it real.
         </h2>
