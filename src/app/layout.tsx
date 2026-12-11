@@ -25,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${syne.variable} ${manrope.variable} antialiased`}
+      className={`${syne.variable} ${manrope.variable} overflow-x-clip antialiased`}
     >
       {/* suppressHydrationWarning: browser extensions (e.g. ColorZilla) add attributes to <body> before React loads */}
       <body suppressHydrationWarning className="min-h-full overflow-x-clip bg-bg font-sans text-ink">

@@ -98,24 +98,24 @@ export const projects: Project[] = [
 export const experience = {
   company: "Ruyat Tech",
   role: "Mobile App Developer",
-  period: "2022 — Present",
+  period: "Nov 2022 — Present",
   tags: ["Flutter", "Dart", "Firebase", "REST APIs", "Bloc", "MVVM"],
   items: [
     {
       title: "Digital wallet",
-      text: "Took a digital wallet app from first architecture to release, giving users a smooth, dependable way to manage their money on the go.",
+      text: "A mobile wallet that keeps people's money one tap away, with security and a seamless experience at the heart of every screen.",
     },
     {
-      title: "Two self-care apps",
-      text: "Shipped two customer self-care apps where users can recharge their balance and manage their account in just a few taps.",
+      title: "Self-care apps",
+      text: "Self-care apps that put customers in control — recharge a balance, manage their account and get things done in seconds, anytime and anywhere.",
     },
     {
       title: "Customer support app",
-      text: "Created a support app where customers can report a problem and submit a ticket in seconds, making it easy to get help whenever something goes wrong.",
+      text: "A support app that turns a problem into a fix: customers report an issue, submit a ticket and follow its progress, all from their phone.",
     },
     {
       title: "Research & smaller projects",
-      text: "Researched new tools and approaches, and delivered a range of smaller projects alongside the main apps.",
+      text: "Behind the scenes — exploring new tools, testing ideas and shipping smaller projects that keep the team moving forward.",
     },
   ],
 };

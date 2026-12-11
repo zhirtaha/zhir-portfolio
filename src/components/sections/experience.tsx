@@ -12,7 +12,7 @@ export function Experience() {
       <SectionHeader
         eyebrow="04 — Experience"
         title="Where I've been building"
-        description="Building and shipping production mobile apps since 2022."
+        description="Real products, real users — from the first idea to the app store."
       />
 
       <Reveal className="flex flex-wrap gap-7 rounded-3xl border border-line bg-surface px-5.5 py-7 sm:gap-12 sm:rounded-4xl sm:p-10">

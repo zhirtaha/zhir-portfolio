@@ -10,7 +10,7 @@ export function About() {
         </h2>
         <p className="mb-4 text-lg leading-7.5 text-muted">
           I&apos;m a mobile app developer who builds Flutter apps used by real customers every day. I care about solid
-          architecture, thoughtful motion and onboarding flows people actually finish.
+          architecture, thoughtful motion and interfaces people genuinely enjoy using.
         </p>
         <p className="text-lg leading-7.5 text-muted">
           Right now I&apos;m also learning SwiftUI to go deeper on native iOS.

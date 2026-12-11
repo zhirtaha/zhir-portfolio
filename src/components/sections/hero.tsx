@@ -55,7 +55,7 @@ export function Hero() {
   }
 
   return (
-    <section id="top" className="relative">
+    <section id="top" className="relative overflow-x-clip">
       <div className="relative mx-auto flex max-w-290 flex-wrap items-center justify-between gap-6 px-5 pt-8 pb-16 sm:gap-12 sm:px-8 sm:pt-14 sm:pb-24">
         {/* Text */}
         <div className="min-w-0 flex-[1_1_520px]">
@@ -129,7 +129,7 @@ export function Hero() {
             {/* Slowly turning dashed ring */}
             <div
               aria-hidden="true"
-              className="absolute top-1/2 left-1/2 -mt-52.5 -ml-52.5 size-105 animate-spin-slow rounded-full border border-dashed border-line motion-reduce:animate-none"
+              className="absolute top-1/2 left-1/2 -mt-52.5 -ml-52.5 size-105 animate-spin-slow max-sm:-mt-40 max-sm:-ml-40 max-sm:size-80 rounded-full border border-dashed border-line motion-reduce:animate-none"
             >
               <span className="absolute -top-1.5 left-1/2 -ml-1.5 size-3 rounded-full bg-accent" />
               <span className="absolute bottom-15 left-3.5 size-2 rounded-full bg-accent-2" />
@@ -171,7 +171,7 @@ export function Hero() {
               <motion.div
                 animate={{ y: [0, -14, 0] }}
                 transition={{ ...floatLoop, delay: 3 }}
-                className="absolute top-24 -right-2.5 flex items-center gap-3 rounded-2xl border border-line bg-surface py-3 pr-4 pl-3 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.3)]"
+                className="absolute top-24 -right-2.5 flex items-center max-sm:top-0 max-sm:right-0 gap-3 rounded-2xl border border-line bg-surface py-3 pr-4 pl-3 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.3)]"
               >
                 <span className="flex size-9 items-center justify-center rounded-[11px] bg-accent-2 text-[#111114]">
                   <ReloadIcon size={18} className="animate-reload motion-reduce:animate-none" />
