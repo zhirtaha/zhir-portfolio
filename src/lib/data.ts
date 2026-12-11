@@ -99,7 +99,7 @@ export const experience = {
   company: "Ruyat Tech",
   role: "Mobile App Developer",
   period: "Nov 2022 — Present",
-  tags: ["Flutter", "Dart", "Firebase", "REST APIs", "Bloc", "MVVM"],
+  tags: ["Flutter", "Dart", "SwiftUI", "Firebase", "REST APIs", "Bloc", "MVVM"],
   items: [
     {
       title: "Digital wallet",
