@@ -80,7 +80,7 @@ function Tile({ item, index, flipped, onTap }: { item: StackItem; index: number;
       whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1], delay: index * 0.06 }}
-      className="group block aspect-[1/1.08] cursor-pointer rounded-[22px] text-left perspective-[900px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+      className="group block aspect-[1/1.08] cursor-pointer max-sm:aspect-[1/1.2] rounded-[22px] text-left perspective-[900px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
     >
       {/* Flips on hover (mouse) or on tap (touch screens), one card at a time */}
       <span
@@ -112,7 +112,7 @@ function Tile({ item, index, flipped, onTap }: { item: StackItem; index: number;
             <span className="size-2.5 rounded-full" style={{ background: item.color }} />
             {item.name}
           </span>
-          <span className="mt-auto block text-[13px] leading-4.75 text-muted">{item.description}</span>
+          <span className="mt-auto block text-[13px] leading-4.75 text-muted max-sm:text-xs max-sm:leading-4">{item.description}</span>
         </span>
       </span>
     </motion.button>

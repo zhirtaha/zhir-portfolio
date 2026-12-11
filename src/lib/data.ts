@@ -44,7 +44,7 @@ export type StackItem = {
 export const stack: StackItem[] = [
   { symbol: "Fl", logo: "flutter", name: "Flutter", category: "Framework", color: "#02569B", onColor: "#ffffff", description: "My main toolkit — cross-platform apps from one codebase." },
   { symbol: "Dt", logo: "dart", name: "Dart", category: "Language", color: "#0175C2", onColor: "#ffffff", description: "Typed, fast and fun. The language behind every widget." },
-  { symbol: "Sw", logo: "swift", name: "SwiftUI", category: "Learning", color: "#F05138", onColor: "#1a0d08", description: "Going deeper on native iOS — currently leveling up." },
+  { symbol: "Sw", logo: "swift", name: "SwiftUI", category: "Native iOS", color: "#F05138", onColor: "#1a0d08", description: "Native iOS interfaces with Apple's declarative UI." },
   { symbol: "Fb", logo: "firebase", name: "Firebase", category: "Backend", color: "#FFCA28", onColor: "#1f1600", description: "Auth, push notifications and realtime data." },
   { symbol: "Re", logo: "react", name: "React", category: "Web", color: "#087EA4", onColor: "#ffffff", description: "Component-based web UIs — the web side of my work." },
   { symbol: "Tw", logo: "tailwind", name: "Tailwind CSS", category: "Styling", color: "#0B8FB0", onColor: "#ffffff", description: "Utility-first styling for fast, polished web layouts." },

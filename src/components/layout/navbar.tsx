@@ -58,10 +58,10 @@ export function Navbar() {
           </button>
           <a
             href="#contact"
-            className="group inline-flex items-center gap-2.5 rounded-full bg-ink py-2.75 pr-4.5 pl-3.5 text-sm font-bold text-bg no-underline transition-transform duration-300 hover:-translate-y-0.5 max-[420px]:px-3.5"
+            className="group hidden items-center gap-2.5 rounded-full bg-ink py-2.75 pr-4.5 pl-3.5 text-sm font-bold text-bg no-underline transition-transform duration-300 hover:-translate-y-0.5 md:inline-flex"
           >
             <PingDot />
-            <span className="max-[420px]:hidden">Let&apos;s talk</span>
+            <span>Let&apos;s talk</span>
             <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
           </a>
         </div>
@@ -78,7 +78,7 @@ export function Navbar() {
             transition={{ duration: 0.25 }}
             className="mx-auto mt-2.5 flex max-w-280 flex-col gap-0.5 rounded-3xl border border-line bg-glass p-2.5 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.3)] backdrop-blur-[14px] md:hidden"
           >
-            {[...navLinks, { label: "Contact", href: "#contact" }].map((link) => (
+            {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -88,6 +88,15 @@ export function Navbar() {
                 {link.label}
               </a>
             ))}
+            <a
+              href="#contact"
+              onClick={close}
+              className="group mt-1.5 flex items-center justify-center gap-2.5 rounded-2xl bg-ink px-4 py-3.5 text-base font-bold text-bg no-underline"
+            >
+              <PingDot />
+              Let&apos;s talk
+              <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+            </a>
           </motion.nav>
         ) : null}
       </AnimatePresence>

@@ -82,7 +82,7 @@ export function Footer() {
         </Reveal>
 
         <div className="mt-6 flex flex-wrap justify-between gap-3 border-t border-line py-7 text-[13px] text-muted">
-          <span>© 2026 {site.name}. All rights reserved.</span>
+          <span>© 2026 Zhir Taha. All rights reserved.</span>
           <span>Designed &amp; built with Flutter energy</span>
         </div>
       </div>
