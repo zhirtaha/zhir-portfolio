@@ -106,7 +106,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             <a
               href={project.github}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-ink px-4.5 py-2.5 text-sm font-semibold text-bg no-underline transition-transform duration-300 hover:-translate-y-0.5"
             >
               <SiGithub aria-hidden="true" className="size-4" />
@@ -117,7 +117,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             <a
               href={project.live}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="group/live inline-flex items-center gap-2 rounded-full border border-line px-4.5 py-2.5 text-sm font-semibold text-ink no-underline transition-transform duration-300 hover:-translate-y-0.5"
             >
               Live demo

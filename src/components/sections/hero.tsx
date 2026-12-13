@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import { PingDot } from "@/components/ui/ping-dot";
 import { ReloadIcon } from "@/components/ui/icons";
+import { FiFileText } from "react-icons/fi";
 import { site } from "@/lib/data";
 
 const ease = [0.2, 0.8, 0.2, 1] as const;
@@ -56,7 +57,7 @@ export function Hero() {
 
   return (
     <section id="top" className="relative overflow-x-clip">
-      <div className="relative mx-auto flex max-w-290 flex-wrap items-center justify-between gap-6 px-5 pt-8 pb-16 sm:gap-12 sm:px-8 sm:pt-14 sm:pb-24">
+      <div className="relative mx-auto flex max-w-290 flex-wrap items-center justify-between gap-6 px-5 pt-8 sm:gap-12 sm:px-8 sm:pt-14">
         {/* Text */}
         <div className="min-w-0 flex-[1_1_520px]">
           <Fade delay={0.1} className="inline-flex">
@@ -117,9 +118,13 @@ export function Hero() {
               href={site.cv}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border border-line bg-surface px-6.5 py-4 text-[15px] font-semibold text-ink no-underline transition-transform duration-300 hover:-translate-y-0.75"
+              className="group inline-flex items-center gap-2 rounded-full border border-line bg-surface px-6.5 py-4 text-[15px] font-semibold text-ink no-underline transition-transform duration-300 hover:-translate-y-0.75"
             >
+              <FiFileText aria-hidden="true" className="size-4.5 text-accent transition-transform duration-300 group-hover:-rotate-6" />
               My CV
+              <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.75 group-hover:-translate-y-0.75">
+                ↗
+              </span>
             </a>
           </Fade>
         </div>

@@ -47,7 +47,7 @@ export function Footer() {
                 { label: "GitHub", href: site.github },
                 { label: "LinkedIn", href: site.linkedin },
               ].map((l) => (
-                <a key={l.label} href={l.href} className={linkClass}>
+                <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
                   {l.label}
                   <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.75 group-hover:-translate-y-0.75">
                     ↗
@@ -83,7 +83,7 @@ export function Footer() {
 
         <div className="mt-6 flex flex-wrap justify-between gap-3 border-t border-line py-7 text-[13px] text-muted">
           <span>© 2026 Zhir Taha. All rights reserved.</span>
-          <span>Designed &amp; built with Flutter energy</span>
+          <span>Designed &amp; built by me with Next.js, Tailwind CSS &amp; Motion</span>
         </div>
       </div>
     </footer>

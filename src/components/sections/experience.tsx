@@ -52,7 +52,7 @@ export function Experience() {
             {experience.items.map((item) => (
               <li
                 key={item.title}
-                className="group relative py-1 transition-transform duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:translate-x-1.5"
+                className="group relative py-1"
               >
                 <span
                   aria-hidden="true"

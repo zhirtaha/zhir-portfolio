@@ -80,7 +80,7 @@ function Tile({ item, index, flipped, onTap }: { item: StackItem; index: number;
       whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1], delay: index * 0.06 }}
-      className="group block aspect-[1/1.08] cursor-pointer max-sm:aspect-[1/1.2] rounded-[22px] text-left perspective-[900px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+      className="group block w-[calc((100%-14px)/2)] @md:w-[calc((100%-28px)/3)] @xl:w-[calc((100%-42px)/4)] aspect-[1/1.08] cursor-pointer max-sm:aspect-[1/1.2] rounded-[22px] text-left perspective-[900px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
     >
       {/* Flips on hover (mouse) or on tap (touch screens), one card at a time */}
       <span
@@ -131,7 +131,9 @@ export function Stack() {
       />
       <div className="flex flex-wrap items-center justify-center gap-12">
         <Orbit />
-        <div className="grid min-w-0 flex-[1_1_420px] grid-cols-[repeat(auto-fill,minmax(140px,1fr))] gap-3.5">
+        {/* Wrapping row of cards: an unfinished last row sits in the middle */}
+        <div className="@container min-w-0 flex-[1_1_420px]">
+        <div className="flex flex-wrap justify-center gap-3.5">
           {stack.map((item, i) => (
             <Tile
               key={item.name}
@@ -141,6 +143,7 @@ export function Stack() {
               onTap={() => setFlipped((cur) => (cur === i ? null : i))}
             />
           ))}
+        </div>
         </div>
       </div>
     </section>

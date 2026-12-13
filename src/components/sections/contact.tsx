@@ -19,13 +19,15 @@ export function Contact() {
           className="absolute right-14 bottom-0 hidden h-91.5 w-auto md:block"
         />
 
-        <p className="relative mb-4.5 text-[13px] font-bold tracking-[0.08em] uppercase opacity-75">07 — Contact</p>
+        <p className="relative mb-4.5 text-[13px] font-bold tracking-[0.08em] uppercase opacity-75">06 — Contact</p>
         <h2 className="relative mb-9 max-w-190 font-display text-[clamp(36px,5vw,64px)] leading-[1.02] font-bold tracking-[-0.03em] md:pr-55">
           Have an app in mind? Let&apos;s make it real.
         </h2>
         <div className="relative flex flex-wrap gap-3">
           <a
             href={`mailto:${site.email}`}
+            target="_blank"
+            rel="noopener noreferrer"
             className="group rounded-full bg-accent-2 px-6.5 py-4 text-[15px] font-semibold text-[#111114] no-underline transition-transform duration-300 hover:-translate-y-0.75"
           >
             {site.email} <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
@@ -33,7 +35,7 @@ export function Contact() {
           <a
             href={site.github}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="rounded-full border border-current px-6.5 py-4 text-[15px] font-semibold text-bg no-underline transition-transform duration-300 hover:-translate-y-0.75"
           >
             GitHub
@@ -41,7 +43,7 @@ export function Contact() {
           <a
             href={site.linkedin}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="rounded-full border border-current px-6.5 py-4 text-[15px] font-semibold text-bg no-underline transition-transform duration-300 hover:-translate-y-0.75"
           >
             LinkedIn

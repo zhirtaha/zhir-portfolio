@@ -10,6 +10,7 @@ export const site = {
   github: "https://github.com/zhirtaha",
   linkedin: "https://www.linkedin.com/in/zhirtaha",
   cv: "/cv/Zhir_Taha_CV.pdf",
+  url: "https://www.zhira.dev",
 };
 
 export const navLinks = [
@@ -17,7 +18,6 @@ export const navLinks = [
   { label: "Stack", href: "#stack" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
-  { label: "Motion", href: "#motion" },
   { label: "About", href: "#about" },
 ] as const;
 
