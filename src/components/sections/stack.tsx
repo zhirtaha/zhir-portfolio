@@ -34,7 +34,7 @@ function BrandMark({ item }: { item: StackItem }) {
   }
   const Logo = logos[item.logo];
   return (
-    <span className="flex size-12 items-center justify-center transition-transform duration-300 group-hover:scale-110">
+    <span className="flex size-[clamp(52px,42cqw,84px)] items-center justify-center transition-transform duration-300 group-hover:scale-110">
       <Logo
         className="size-full drop-shadow-[0_4px_10px_rgba(0,0,0,0.18)]"
         style={{ transform: `scale(${opticalScale[item.logo] ?? 1})` }}
