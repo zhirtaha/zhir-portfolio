@@ -19,6 +19,14 @@ const logos: Record<StackLogo, IconType> = {
   git: SiGit,
 };
 
+// Logos have different shapes (a square badge, a wide wave, a diamond), so each is nudged to look the same size.
+const opticalScale: Partial<Record<StackLogo, number>> = {
+  swift: 0.86,
+  tailwind: 1.12,
+  git: 0.94,
+  react: 0.96,
+};
+
 /** The tool's brand logo, or its two-letter mark when no logo is available. */
 function BrandMark({ item }: { item: StackItem }) {
   if (!item.logo) {
@@ -26,7 +34,12 @@ function BrandMark({ item }: { item: StackItem }) {
   }
   const Logo = logos[item.logo];
   return (
-    <Logo className="size-11 drop-shadow-[0_4px_10px_rgba(0,0,0,0.18)] transition-transform duration-300 group-hover:scale-110" />
+    <span className="flex size-12 items-center justify-center transition-transform duration-300 group-hover:scale-110">
+      <Logo
+        className="size-full drop-shadow-[0_4px_10px_rgba(0,0,0,0.18)]"
+        style={{ transform: `scale(${opticalScale[item.logo] ?? 1})` }}
+      />
+    </span>
   );
 }
 
@@ -68,7 +81,7 @@ function Orbit() {
 
 function Tile({ item, index, flipped, onTap }: { item: StackItem; index: number; flipped: boolean; onTap: () => void }) {
   const face =
-    "absolute inset-0 flex flex-col rounded-[22px] p-4 backface-hidden [-webkit-backface-visibility:hidden]";
+    "absolute flex flex-col rounded-[22px] backface-hidden [-webkit-backface-visibility:hidden]";
 
   return (
     <motion.button
@@ -80,7 +93,7 @@ function Tile({ item, index, flipped, onTap }: { item: StackItem; index: number;
       whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1], delay: index * 0.06 }}
-      className="group block w-[calc((100%-14px)/2)] @md:w-[calc((100%-28px)/3)] @xl:w-[calc((100%-42px)/4)] aspect-[1/1.08] cursor-pointer max-sm:aspect-[1/1.2] rounded-[22px] text-left perspective-[900px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+      className="group @container block w-[calc((100%-14px)/2)] @md:w-[calc((100%-28px)/3)] @xl:w-[calc((100%-42px)/4)] aspect-[1/1.08] cursor-pointer max-sm:aspect-[1/1.2] rounded-[22px] text-left perspective-[900px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
     >
       {/* Flips on hover (mouse) or on tap (touch screens), one card at a time */}
       <span
@@ -90,29 +103,45 @@ function Tile({ item, index, flipped, onTap }: { item: StackItem; index: number;
       >
         {/* Front: brand colour */}
         <span
-          className={`${face} shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_14px_30px_-18px_rgba(0,0,0,0.45)]`}
+          className={`${face} inset-0 p-4 shadow-[0_14px_30px_-18px_rgba(0,0,0,0.45)]`}
           style={{ background: item.color, color: item.onColor }}
         >
-          <span className="flex items-center justify-between text-[11px] font-bold tracking-[0.06em] opacity-80">
+          <span className="flex items-center justify-center gap-1.5 text-[11px] font-bold tracking-[0.06em] whitespace-nowrap opacity-80">
             <span>{String(index + 1).padStart(2, "0")}</span>
+            <span aria-hidden="true" className="opacity-60">·</span>
             <span className="uppercase">{item.category}</span>
           </span>
-          <span aria-hidden="true" className="mt-auto flex h-13 items-center">
+          {/* Same three rows in every card, so logos and names line up across the grid */}
+          <span aria-hidden="true" className="flex flex-1 items-center justify-center pt-1">
             <BrandMark item={item} />
           </span>
-          <span className="mt-3 block font-display text-lg font-bold tracking-[-0.01em]">{item.name}</span>
-        </span>
-
-        {/* Back: description */}
-        <span
-          className={`${face} border-2 bg-surface text-ink transform-[rotateY(180deg)]`}
-          style={{ borderColor: item.color }}
-        >
-          <span className="flex items-center gap-2 font-display text-lg font-bold">
-            <span className="size-2.5 rounded-full" style={{ background: item.color }} />
+          {/* Name size follows the card's width, so even "Tailwind CSS" stays on one line */}
+          <span className="block text-center font-display text-[clamp(13px,11cqw,18px)] leading-tight font-bold tracking-[-0.01em] whitespace-nowrap">
             {item.name}
           </span>
-          <span className="mt-auto block text-[13px] leading-4.75 text-muted max-sm:text-xs max-sm:leading-4">{item.description}</span>
+        </span>
+
+        {/* Back: logo badge, name and description, centred as one group */}
+        <span
+          className={`${face} inset-px items-center justify-center gap-2 border-2 bg-surface p-3.5 text-center text-ink transform-[rotateY(180deg)]`}
+          style={{ borderColor: item.color }}
+        >
+          <span
+            aria-hidden="true"
+            className="flex size-[clamp(28px,22cqw,38px)] shrink-0 items-center justify-center rounded-xl"
+            style={{ background: `color-mix(in srgb, ${item.color} 18%, transparent)`, color: item.color }}
+          >
+            {item.logo ? (
+              (() => {
+                const Logo = logos[item.logo];
+                return <Logo className="size-[55%]" />;
+              })()
+            ) : (
+              <span className="size-2.5 rounded-full" style={{ background: item.color }} />
+            )}
+          </span>
+          <span className="font-display text-[clamp(12px,9.5cqw,16px)] leading-tight font-bold whitespace-nowrap">{item.name}</span>
+          <span className="block text-[clamp(10.5px,8.2cqw,13px)] leading-[1.4] text-muted">{item.description}</span>
         </span>
       </span>
     </motion.button>

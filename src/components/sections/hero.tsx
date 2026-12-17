@@ -57,7 +57,7 @@ export function Hero() {
 
   return (
     <section id="top" className="relative overflow-x-clip">
-      <div className="relative mx-auto flex max-w-290 flex-wrap items-center justify-between gap-6 px-5 pt-8 sm:gap-12 sm:px-8 sm:pt-14">
+      <div className="relative mx-auto flex max-w-290 flex-wrap items-center justify-between gap-14 px-5 pt-8 sm:gap-12 sm:px-8 sm:pt-14">
         {/* Text */}
         <div className="min-w-0 flex-[1_1_520px]">
           <Fade delay={0.1} className="inline-flex">

@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import { experience } from "@/lib/data";
 import { PingDot } from "@/components/ui/ping-dot";
 import { Reveal } from "@/components/ui/reveal";
@@ -38,33 +39,93 @@ export function Experience() {
           </ul>
         </div>
 
-        {/* Timeline */}
-        <div className="relative min-w-0 flex-[2_1_460px] pl-9">
-          <motion.div
-            aria-hidden="true"
-            className="absolute top-2 bottom-2 left-1.75 w-0.5 origin-top bg-line"
-            initial={{ scaleY: 0 }}
-            whileInView={{ scaleY: 1 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 1.4, delay: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
-          />
-          <ol className="flex flex-col gap-8">
-            {experience.items.map((item) => (
-              <li
-                key={item.title}
-                className="group relative py-1"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute top-2 -left-9 size-4 rounded-full border-2 border-accent bg-surface transition-[background-color,border-color,transform] duration-300 group-hover:scale-125 group-hover:border-accent-2 group-hover:bg-accent-2"
-                />
-                <h4 className="mb-1.5 font-display text-[21px] font-semibold tracking-[-0.01em]">{item.title}</h4>
-                <p className="text-base leading-6.5 text-muted">{item.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
+        <Timeline />
       </Reveal>
     </section>
+  );
+}
+
+// The line fills as you scroll; each dot lights up and pulses when the fill reaches it.
+function Timeline() {
+  const ref = useRef<HTMLDivElement>(null);
+  const dots = useRef<(HTMLSpanElement | null)[]>([]);
+  const stops = useRef<number[]>([]);
+  const [reached, setReached] = useState(-1);
+
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 55%"] });
+  const fill = useSpring(scrollYProgress, { stiffness: 140, damping: 26, mass: 0.4 });
+
+  // Where each dot sits along the line, as a 0–1 share of its length.
+  useEffect(() => {
+    const measure = () => {
+      const box = ref.current;
+      if (!box) return;
+      const length = box.offsetHeight - 28; // the line runs from the first dot (20px) to 8px above the bottom
+      const top = box.getBoundingClientRect().top;
+      stops.current = dots.current.map((dot) => {
+        if (!dot) return 1;
+        const r = dot.getBoundingClientRect();
+        return (r.top + r.height / 2 - top - 20) / length;
+      });
+      update(scrollYProgress.get());
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function update(progress: number) {
+    const last = progress <= 0 ? -1 : stops.current.findLastIndex((stop) => progress >= stop - 0.001);
+    setReached((cur) => (cur === last ? cur : last));
+  }
+  useMotionValueEvent(scrollYProgress, "change", update);
+
+  return (
+    <div ref={ref} className="relative min-w-0 flex-[2_1_460px] pl-9">
+      <div aria-hidden="true" className="absolute top-5 bottom-2 left-1.75 w-0.5 rounded-full bg-line" />
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleY: fill }}
+        className="absolute top-5 bottom-2 left-1.75 w-0.5 origin-top rounded-full bg-linear-to-b from-accent to-accent-2"
+      />
+      <ol className="flex flex-col gap-8">
+        {experience.items.map((item, i) => {
+          const on = i <= reached;
+          const current = i === reached;
+          return (
+            <li key={item.title} className="group relative py-1">
+              <span
+                aria-hidden="true"
+                ref={(el) => {
+                  dots.current[i] = el;
+                }}
+                className={`absolute top-3.5 -left-8.5 z-10 size-3 rounded-full border-2 ring-4 ring-surface transition-[background-color,border-color,transform] duration-300 group-hover:scale-125 ${
+                  on ? "scale-110 border-accent-2 bg-accent-2" : "border-line bg-surface"
+                }`}
+              >
+                {on ? (
+                  <motion.span
+                    key={current ? "current" : "done"}
+                    className="absolute -inset-0.5 rounded-full bg-accent-2"
+                    initial={{ scale: 1, opacity: 0.7 }}
+                    animate={{ scale: 2.8, opacity: 0 }}
+                    transition={{ duration: 1.2, ease: "easeOut", repeat: current ? Infinity : 1, repeatDelay: 0.4 }}
+                  />
+                ) : null}
+              </span>
+              <h4
+                className={`mb-1.5 font-display text-[21px] font-semibold tracking-[-0.01em] transition-opacity duration-500 ${on ? "opacity-100" : "opacity-60"}`}
+              >
+                {item.title}
+              </h4>
+              <p className={`text-base leading-6.5 text-muted transition-opacity duration-500 ${on ? "opacity-100" : "opacity-60"}`}>
+                {item.text}
+              </p>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }
