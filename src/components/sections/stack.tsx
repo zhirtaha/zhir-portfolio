@@ -128,7 +128,7 @@ function Tile({ item, index, flipped, onTap }: { item: StackItem; index: number;
         >
           <span
             aria-hidden="true"
-            className="flex size-[clamp(28px,22cqw,38px)] shrink-0 items-center justify-center rounded-xl"
+            className="flex size-[clamp(32px,26cqw,52px)] shrink-0 items-center justify-center rounded-xl"
             style={{ background: `color-mix(in srgb, ${item.color} 18%, transparent)`, color: item.color }}
           >
             {item.logo ? (
@@ -140,8 +140,8 @@ function Tile({ item, index, flipped, onTap }: { item: StackItem; index: number;
               <span className="size-2.5 rounded-full" style={{ background: item.color }} />
             )}
           </span>
-          <span className="font-display text-[clamp(12px,9.5cqw,16px)] leading-tight font-bold whitespace-nowrap">{item.name}</span>
-          <span className="block text-[clamp(10.5px,8.2cqw,13px)] leading-[1.4] text-muted">{item.description}</span>
+          <span className="font-display text-[clamp(12px,10cqw,18px)] leading-tight font-bold whitespace-nowrap">{item.name}</span>
+          <span className="block text-[clamp(10.5px,8.6cqw,14px)] leading-[1.4] text-muted">{item.description}</span>
         </span>
       </span>
     </motion.button>
