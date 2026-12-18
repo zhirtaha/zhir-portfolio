@@ -27,7 +27,7 @@ export default async function TwitterImage() {
       >
         <img src={headSrc} alt="" width={280} height={280} style={{ borderRadius: 999, background: "#13b9fd" }} />
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <div style={{ fontSize: 30, color: "#13b9fd", fontWeight: 700, letterSpacing: 2 }}>ZHIRA.DEV</div>
+          <div style={{ fontSize: 30, color: "#13b9fd", fontWeight: 700, letterSpacing: 2 }}>ZHIR.DEV</div>
           <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.02, letterSpacing: -2 }}>Zhir Taha</div>
           <div style={{ fontSize: 40, color: "#a9b6c3" }}>Mobile App Developer · Flutter & SwiftUI</div>
         </div>

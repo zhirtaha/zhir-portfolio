@@ -10,7 +10,7 @@ export const site = {
   github: "https://github.com/zhirtaha",
   linkedin: "https://www.linkedin.com/in/zhirtaha",
   cv: "/cv/Zhir_Taha_CV.pdf",
-  url: "https://www.zhira.dev",
+  url: "https://www.zhir.dev",
 };
 
 export const navLinks = [
