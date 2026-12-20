@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { navLinks, site } from "@/lib/data";
 import { ArrowUpIcon } from "@/components/ui/icons";
-import { PingDot } from "@/components/ui/ping-dot";
 import { Reveal } from "@/components/ui/reveal";
 
 const linkClass =
@@ -23,11 +22,7 @@ export function Footer() {
                 <span className="block text-sm text-muted">{site.role}</span>
               </span>
             </div>
-            <p className="mb-5 text-[15px] leading-6 text-muted">{site.tagline}</p>
-            <span className="inline-flex items-center gap-2.5 rounded-full border border-line bg-bg py-2 pr-3.5 pl-3 text-xs">
-              <PingDot />
-              Open to new opportunities
-            </span>
+            <p className="text-[15px] leading-6 text-muted">{site.tagline}</p>
           </div>
 
           {/* Links */}
